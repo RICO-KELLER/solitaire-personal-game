@@ -1,0 +1,208 @@
+
+/* Solitaire Game- Pastel Theme */
+* {box-sizing: border-box;}
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: #fce8ed;
+    color: #526b55;
+    text-align: center;
+    padding: 30px 15px;
+}
+#game {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: #d9a3b3;
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+p {
+    color: #91bf9a;
+    font-size: 17px;
+}
+#game-board {
+    background: #a8c9ad;
+    border: 5px solid #8eb397;
+    border-radius: 25px;
+    min-height: 450px;
+    margin-top: 30px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(100, 130, 100, 0.15);
+    color: #ffffff;
+    font-size: 20px;
+}
+
+/*Selection Colors */
+
+::selection {
+    background: #f7d0db;
+    color: #ffffff;
+}
+
+/*Solitaire-Cute Game Syle!*/
+/*Game buttons */
+.game-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.game-controls button {
+    background: #e99bb2;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    cursor: pointed;
+    box-shadow: 0 3px 7px rgba(100, 80, 80, 0.15);
+}
+.game-controls button:hover{
+    background: #ffc7d8;
+}
+/* Top row and card piles */
+.top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 35px;
+    flex-wrap: wrap;
+}
+
+.stock-area,
+.foundation-area {
+    display: flex;
+    gap: 12px;
+}
+
+.card-pile,
+.foundation-slot {
+    width: 75px;
+    height: 105px;
+    border: 2px dashed #f8e3e9;
+    border-radius: 10px;
+    position: relative;
+}
+
+/* The seven columns */
+.tableau {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 15px;
+}
+
+.tableau-column {
+    width: 75px;
+    min-width: 75px;
+    min-height: 110px;
+    position: relative;
+}
+
+/* Playing cards */
+.playing-card {
+    width: 75px;
+    height: 105px;
+    background: #fffaf0;
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+    position: relative;
+    color: #39483d;
+    box-shadow: 0 3px 6px rgba(50, 70, 50, 0.15);
+    cursor: pointer;
+    user-select: none;
+}
+
+.playing-card.red {
+    color: #d76f8d;
+}
+
+.playing-card.black {
+    color: #425c4a;
+}
+
+.playing-card.selected {
+    outline: 4px solid #f2a9bf;
+    transform: translateY(-5px);
+}
+
+/* Card numbers and suits */
+.card-corner {
+    position: absolute;
+    top: 5px;
+    left: 6px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.card-center {
+    position: absolute;
+    top: 35px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 28px;
+}
+
+.card-bottom {
+    position: absolute;
+    bottom: 5px;
+    right: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    transform: rotate(180deg);
+}
+
+/* Face-down cards */
+.playing-card.face-down {
+    background: #9fbea4;
+    border: 3px solid #fffaf0;
+    background-image: repeating-linear-gradient(
+        45deg,
+        #9fbea4,
+        #9fbea4 6px,
+        #b5cfb8 6px,
+        #b5cfb8 12px
+    );
+}
+
+/* Empty card spaces */
+.empty-slot {
+    width: 75px;
+    height: 105px;
+    border: 2px dashed #f8e3e9;
+    border-radius: 10px;
+}
+
+/* Messages */
+.game-message {
+    color: #fffaf0;
+    font-size: 17px;
+    margin-top: 20px;
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+    #game-board {
+        padding: 12px;
+    }
+
+    .tableau {
+        justify-content: flex-start;
+    }
+
+    .top-row {
+        justify-content: center;
+    }
+}
